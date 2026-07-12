@@ -1,49 +1,128 @@
-# Horizon-Benchmark
+# HORIZON: A Benchmark for In-the-wild User Behaviour Modeling
 
-This repository provides the code to construct the `HORIZON benchmark` — a large-scale, cross-domain benchmark built by refactoring the popular **Amazon-Reviews 2023 datase**t for evaluating sequential recommendation and user behavior modeling.
-We do not release any new data; instead, we share reproducible scripts and guidelines to regenerate the benchmark, enabling rigorous evaluation of generalization across time, unseen users, and long user histories. The benchmark supports modern research needs by focusing on temporal robustness, out-of-distribution generalization, and long-horizon user modeling beyond next-item prediction.
+Official repository for **HORIZON**, a large-scale benchmark for evaluating user behavior modeling in realistic, long-horizon, cross-domain settings.
 
-## Overview 
+📄 **ACL 2026 Paper:** https://aclanthology.org/2026.findings-acl.1503/  
+📄 **arXiv:** https://arxiv.org/abs/2604.17259
 
-HORIZON is a benchmark for in-the-wild user modeling in the e-commerce domain. This repository provides the necessary code to load a publicly available dataset, process it to create a benchmark, and then run a diverse set of user modeling algorithms on the benchmark. The publicly available dataset was collected from amazon.com, likely representing users from the United States.   
+---
 
-## Objective 
+## Overview
 
-Our objective is to provide a standardized testbed for user modeling.  
+Understanding user behavior requires models that generalize across domains, time, and diverse interaction histories. Existing benchmarks primarily focus on single-domain recommendation or next-item prediction, making them poor proxies for real-world personalization systems.
 
-## Audience 
+**HORIZON** addresses this gap by reformulating the public **Amazon Reviews 2023** dataset into a standardized benchmark for evaluating modern user modeling systems under realistic deployment settings.
 
-HORIZON benchmark is intended for researchers, AI practitioners, and industry professionals who are interested in evaluating user modeling algorithms. 
+The benchmark enables evaluation across:
 
-## Intended Uses 
+- **54M users**
+- **35M products**
+- Cross-domain interaction histories
+- Long-horizon sequential user modeling
+- Temporal generalization across future interactions
+- In-distribution and out-of-distribution evaluation
+- Multiple user modeling tasks beyond conventional next-item prediction
 
-HORIZON benchmark can be used as a standardized evaluation platform to evaluate performance of both existing and new algorithms. Our results may be most useful for settings involving products in similar categories to the dataset we used. For a list of these 33 categories, see https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/blob/main/all_categories.txt. 
+Rather than releasing any new data, this repository provides reproducible scripts and guidelines for reconstructing the benchmark from publicly available resources, enabling transparent and reproducible research.
 
-## Out of Scope Uses 
+---
 
-HORIZON benchmark is not intended to be used to circumvent any policies adopted by LLM providers. 
+## Highlights
 
-The user modeling algorithms provided in HORIZON are for e-commerce product scenarios only and may not translate to other kinds of products or buying behavior. 
+- Large-scale benchmark for realistic user behavior modeling
+- Built from the public Amazon Reviews 2023 dataset
+- Cross-domain user histories spanning 33 product categories
+- Long-horizon sequential recommendation setting
+- Temporal train/validation/test splits
+- Evaluation on both in-distribution and out-of-distribution users
+- Reproducible benchmark construction pipeline
+- Baseline implementations and evaluation protocols from our ACL 2026 paper
+---
 
-## Evaluation 
+## Citation
 
-We have evaluated many state-of-the-art algorithms on the HORIZON benchmark. For details, please refer to the accompanying [Arxiv paper](TBD). 
+If you use HORIZON in your research, please cite:
 
-## Limitations 
+```bibtex
+@misc{goel2026horizonbenchmarkinthewilduser,
+      title={HORIZON: A Benchmark for In-the-wild User Behaviour Modeling}, 
+      author={Arnav Goel and Pranjal A Chitale and Bhawna Paliwal and Bishal Santra and Amit Sharma},
+      year={2026},
+      eprint={2604.17259},
+      archivePrefix={arXiv},
+      primaryClass={cs.IR},
+      url={https://arxiv.org/abs/2604.17259}, 
+}
+```
 
-- HORIZON provides an offline evaluation. In real-world applications, offline evaluation results may differ from online evaluation that involves deploying a user modeling algorithm. 
+---
 
-- HORIZON benchmark contains only items in English language. 
+## Objective
 
-- The accuracy of HORIZON evaluation metrics for a real-world application depends on the diversity and representativeness of the underlying data.
+Our objective is to provide a standardized benchmark for evaluating user modeling algorithms under realistic temporal and cross-domain settings.
 
-## Usage 
+---
 
-This project is primarily designed for research and experimental purposes. We strongly recommend conducting further testing and validation before considering its application in industrial or real-world scenarios. 
+## Audience
 
-## Feedback and Collaboration 
+HORIZON is intended for researchers, AI practitioners, and industry professionals working on:
 
-We welcome feedback and collaboration from our audience. If you have suggestions, questions, or would like to contribute to the project, please feel free to raise an [issue](https://github.com/microsoft/horizon-benchmark/issues) or add a [pull request](https://github.com/microsoft/horizon-benchmark/pulls) 
+- User modeling
+- Sequential recommendation
+- Personalized retrieval
+- Large language models for recommendation
+- Representation learning for user behavior
+
+---
+
+## Intended Uses
+
+HORIZON is designed as a standardized evaluation platform for benchmarking both existing and newly proposed user modeling algorithms.
+
+The benchmark is most relevant for applications involving products similar to those contained in the Amazon Reviews 2023 dataset. The benchmark spans **33 product categories**, available here: [Link](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/blob/main/all_categories.txt)
+
+---
+
+## Out-of-Scope Uses
+
+HORIZON is **not** intended:
+
+- to circumvent policies adopted by LLM providers;
+- to evaluate the safety or alignment of language models;
+- as a direct proxy for online production performance.
+
+The benchmark is specifically designed for e-commerce user modeling and may not directly transfer to other recommendation domains or user populations.
+
+---
+
+## Evaluation
+
+We evaluate a diverse collection of state-of-the-art user modeling algorithms on HORIZON. Experimental details, benchmark tasks, and baseline results are available in our **ACL 2026** paper.
+
+---
+
+## Limitations
+
+- HORIZON provides an **offline evaluation** benchmark. Offline performance may differ from online deployment performance.
+- The benchmark contains English-language products from Amazon Reviews 2023.
+- Performance depends on the diversity and representativeness of the underlying source data.
+- The benchmark focuses on e-commerce user behavior and is not intended to represent every recommendation setting.
+
+---
+
+## Usage
+
+This repository is intended primarily for research and experimental purposes.
+
+Although HORIZON is built from large-scale real-world data, we strongly recommend additional validation before deploying algorithms evaluated on this benchmark in production environments.
+
+---
+
+## Feedback and Collaboration
+
+We welcome feedback, bug reports, and research collaborations.
+
+If you have suggestions, questions, or would like to contribute, please open an **Issue** or submit a **Pull Request**.
 
 ---
 ## HORIZON Benchmark Construction
@@ -53,8 +132,8 @@ The scripts for constructing the `HORIZON` benchmark are provided in the `data` 
 
 1. Clone the repository:
 ```bash
-git clone <REPO_NAME>
-cd Horizon-Benchmark
+gh repo clone microsoft/horizon-benchmark
+cd horizon-benchmark
 ```
 
 2. Create and activate the environment from the YAML file:
